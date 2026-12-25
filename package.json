@@ -1,0 +1,20 @@
+{
+  "name": "arc",
+  "private": true,
+  "version": "1.0.0",
+  "description": "ARC: private learning platform (application code)",
+  "engines": {
+    "node": ">=22 <23"
+  },
+  "scripts": {
+    "install:all": "npm ci --include=dev --prefix server && npm ci --include=dev --prefix client",
+    "typecheck": "npm run typecheck --prefix server && npm run typecheck --prefix client",
+    "test": "npm test --prefix server && npm test --prefix client",
+    "build": "npm run build --prefix client && npm run build --prefix server",
+    "start": "node server/dist/index.js",
+    "validate:sample": "npm run content:validate:sample --prefix server",
+    "validate:content": "npm run content:validate --prefix server",
+    "fetch:content": "node scripts/fetch-private-content.mjs",
+    "render:build": "npm run install:all && npm run fetch:content && npm run validate:content && npm run build"
+  }
+}

@@ -1,0 +1,33 @@
+# Render Blueprint (reference configuration for the single production web service). Creating the service and entering the secret values
+# are manual steps (see README.md and docs). Values marked sync: false are entered in the Render dashboard, never committed.
+services:
+  - type: web
+    name: arc
+    runtime: node
+    plan: free
+    branch: master
+    autoDeployTrigger: off          # releases are deployed by the GitHub release workflow with an exact commit SHA
+    healthCheckPath: /api/v1/health
+    buildCommand: npm run render:build
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: "22"
+      - key: CONTENT_DIR
+        value: .private-content/content
+      - key: CONTENT_REPO
+        sync: false                  # owner/ARC-Content
+      - key: CONTENT_REPO_TOKEN
+        sync: false                  # fine-grained token, read-only, only that repository
+      - key: APP_ORIGIN
+        sync: false                  # https://<service>.onrender.com
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_ACCESS_SECRET
+        sync: false
+      - key: JWT_REFRESH_SECRET
+        sync: false
+      - key: GROQ_API_KEY
+        sync: false
