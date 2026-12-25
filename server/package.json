@@ -1,0 +1,47 @@
+{
+  "name": "arc-server",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/index.js",
+    "test": "vitest run",
+    "create-user": "tsx scripts/createUser.ts",
+    "content:validate": "tsx scripts/content.ts validate",
+    "content:lock": "tsx scripts/content.ts lock",
+    "ai:check": "tsx scripts/aiCheck.ts",
+    "ai:usage": "tsx scripts/aiUsage.ts",
+    "acceptance:content": "tsx scripts/acceptanceContent.ts",
+    "acceptance:backdate": "tsx scripts/acceptanceBackdate.ts",
+    "content:validate:sample": "tsx scripts/content.ts validate --dir ../sample-content",
+    "content:lock:sample": "tsx scripts/content.ts lock --dir ../sample-content"
+  },
+  "dependencies": {
+    "bcryptjs": "^3.0.3",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.13.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/cookie-parser": "^1.4.10",
+    "@types/express": "^5.0.6",
+    "@types/jsonwebtoken": "^9.0.10",
+    "@types/node": "^26.6.12",
+    "@types/supertest": "^7.2.1",
+    "mongodb-memory-server": "^12.0.0",
+    "supertest": "^7.3.2",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=22 <23"
+  }
+}

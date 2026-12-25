@@ -1,0 +1,21 @@
+@import "tailwindcss";
+@import "./tokens.css";
+@import "./arc-logo.css";
+
+:root { color-scheme: dark; }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--arc-ground);
+  color: var(--arc-text);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Visible keyboard focus everywhere */
+:focus-visible { outline: 2px solid var(--arc-focus-ring); outline-offset: 2px; }
+
+/* Everything stops under the OS reduce-motion setting, except the forced startup splash (.act.forced and its children),
+   which only the user's "Always enabled" startup animation preference creates. The splash's own fade wrapper is outside .act
+   and stays covered. */
+@media (prefers-reduced-motion: reduce) { *:not(.act.forced):not(.act.forced *) { animation: none !important; transition: none !important; } }

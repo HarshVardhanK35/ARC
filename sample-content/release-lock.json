@@ -1,0 +1,47 @@
+{
+  "lockVersion": 1,
+  "ids": {
+    "category:sample": {
+      "parentId": null
+    },
+    "exercise:sample-skill.fixture-intro.c1": {
+      "parentId": "sample-skill"
+    },
+    "exercise:sample-skill.fixture-intro.d1": {
+      "parentId": "sample-skill"
+    },
+    "exercise:sample-skill.fixture-intro.x1": {
+      "parentId": "sample-skill"
+    },
+    "skill:sample-skill": {
+      "parentId": "sample"
+    },
+    "skill:sample-skill-b": {
+      "parentId": "sample"
+    },
+    "skill:sample-skill-c": {
+      "parentId": "sample"
+    },
+    "topic:sample-skill-b.draft-one": {
+      "parentId": "sample-skill-b"
+    },
+    "topic:sample-skill-c.draft-one": {
+      "parentId": "sample-skill-c"
+    },
+    "topic:sample-skill.draft-one": {
+      "parentId": "sample-skill"
+    },
+    "topic:sample-skill.draft-two": {
+      "parentId": "sample-skill"
+    },
+    "topic:sample-skill.fixture-intro": {
+      "parentId": "sample-skill"
+    }
+  },
+  "releases": [
+    {
+      "contentVersion": "sample-1",
+      "digest": "ee5b837ec66eee508ebd997bd03e44f905f8fc740c198c33c9c18e00b07ede34"
+    }
+  ]
+}

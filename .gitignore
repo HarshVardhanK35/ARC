@@ -1,0 +1,67 @@
+# ---- Secrets and credentials (templates with placeholders are the only exception) ----
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+service-account*.json
+secrets/
+*token*.txt
+
+# ---- Private content: it lives in the separate private ARC-Content repository and must never be committed here ----
+/content/
+/.private-content/
+/private-content/
+/content-build-info.json
+arc-acceptance-content/
+/lessons/
+/solutions/
+/references/
+# A catalog or release lock is public ONLY inside the synthetic sample content
+catalog.json
+release-lock.json
+!/sample-content/catalog.json
+!/sample-content/release-lock.json
+
+# ---- Private documentation, agent context, rules and audit material (kept outside this repository) ----
+/docs/
+/files/
+/audit-evidence/
+/AGENTS.md
+/CLAUDE.md
+/CONTEXT.md
+/PROGRESS.md
+/RULES.md
+.claude/
+.codex/
+.netlify/
+
+# Resume and career material wherever it is accidentally copied (case-insensitive)
+*[Rr][Ee][Ss][Uu][Mm][Ee]*
+
+# ---- Dependencies, builds, test output, logs, local databases and backups ----
+node_modules*/
+dist/
+build/
+coverage/
+playwright-report/
+test-results/
+*.tsbuildinfo
+*.log
+logs/
+backups/
+dump/
+*.dump
+*.sqlite*
+*.db
+
+# ---- Local editor and operating-system files ----
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.tmp

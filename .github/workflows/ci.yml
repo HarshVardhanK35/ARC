@@ -1,0 +1,53 @@
+name: CI
+
+# Development validation. Runs for pull requests and for pushes to master. It needs NO secrets and never touches the private content:
+# everything runs against the synthetic sample content in sample-content/. Pull-request runs cannot reach deployment credentials.
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
+      - name: Cache the MongoDB test binary
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('server/package-lock.json') }}
+      - name: Install dependencies (lockfiles)
+        run: |
+          npm ci --prefix server
+          npm ci --prefix client
+      - name: Type checks
+        run: npm run typecheck
+      - name: Sample content validation and release lock
+        run: npm run validate:sample
+      - name: Server tests
+        run: npm test --prefix server
+      - name: Client tests
+        run: npm test --prefix client
+      - name: Production builds
+        run: npm run build
+      - name: The built client contains no private markers
+        run: |
+          if grep -rEl "gsk_|GROQ_API_KEY|release-lock|solutionPath|referencePath|evaluationReferencePath|passwordHash" client/dist; then
+            echo "private marker found in the client build"; exit 1
+          fi

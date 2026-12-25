@@ -1,0 +1,435 @@
+/* ARC MERIDIAN - app copy of the approved arc-logo.css (client/src/styles/arc-logo.css, imported once from index.css).
+   KEPT VERBATIM: transform origins, typography, every activation keyframe and rule (section 4), .act reduced motion.
+   OMITTED ON PURPOSE:
+     1. Design-token block      - the SVG does not read it, and --arc-crimson / --arc-cyan already live in tokens.css.
+     5. Idle loop               - not approved; its keyframes (spin, pulse) would also shadow Tailwind keyframes.
+     6. Busy states             - not approved.
+     preview-only rules         - body{}, .lab, .replay, and the .anim reduced-motion line.
+   ADDED AT THE END: the documented one-shot override (INTEGRATION.md section 5). Keyframes are untouched.
+   Do not edit the approved sections; re-export from the handoff package instead. */
+
+/* 2. TRANSFORM ORIGINS  (required - the mark will not rotate correctly without)
+    */
+
+.act [data-layer], .act [data-anim],
+.anim [data-layer],
+.busy [data-layer] {
+  transform-box: view-box;
+  transform-origin: 200px 200px;   /* the shared centre, in viewBox units */
+}
+.act [data-coil], .act [data-screw] {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;       /* each coil/screw scales about itself */
+}
+
+
+/* 3. TYPOGRAPHY  (wordmark and tagline, as approved)
+   ================ */
+
+.arc-wordmark {            /* class in the source is .wm */
+  font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 44px;         /* activation preview; 50px horizontal lockup, 28px stacked */
+  letter-spacing: .40em;
+  margin-right: -.40em;    /* cancels the trailing tracking space so it optically centres */
+  color: #E9EAEC;
+  line-height: 1;
+}
+.arc-tagline {             /* class in the source is .tag */
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 11px;
+  letter-spacing: .34em;
+  text-transform: uppercase;
+  color: #9AA3AC;
+}
+
+
+/* 4. ACTIVATION SEQUENCE - APPROVED  (2.5s inside a 6s preview cycle)
+   ================================================================== */
+
+/* Timing map: 0-41.667% = the 2.5s activation. 41.667-90% = hold, core breathing.
+   90-100% = fade to black, which exists ONLY so the preview can loop.
+   See INTEGRATION.md for how to run this once in production. */
+
+@keyframes actWrap {
+  0.0000% { opacity:0 }
+  3.6667% { opacity:1 }
+  90.0000% { opacity:1 }
+  100.0000% { opacity:0 }
+}
+@keyframes actRim {
+  0.0000% { opacity:0 }
+  5.0000% { opacity:1 }
+  100.0000% { opacity:1 }
+}
+@keyframes actFadeA {
+  0.0000%,1.6667% { opacity:0 }
+  5.6667%,100.0000% { opacity:1 }
+}
+@keyframes actFadeB {
+  0.0000%,2.6667% { opacity:0 }
+  6.6667%,100.0000% { opacity:1 }
+}
+@keyframes actFadeC {
+  0.0000%,3.6667% { opacity:0 }
+  7.6667%,100.0000% { opacity:1 }
+}
+@keyframes actBezel {
+  0.0000%,7.5000% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.42,0,.92,.44) }
+  15.8333% { transform:rotate(112deg); animation-timing-function:linear }
+  22.5000% { transform:rotate(330deg); animation-timing-function:linear }
+  27.0000% { transform:rotate(520deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  30.8333% { transform:rotate(672deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  32.0000% { transform:rotate(712deg); animation-timing-function:cubic-bezier(.3,0,.2,1) }
+  32.9167% { transform:rotate(723.5deg); animation-timing-function:cubic-bezier(.3,0,.2,1) }
+  33.8333% { transform:rotate(720deg) }
+  100.0000% { transform:rotate(720deg) }
+}
+@keyframes actIndex {
+  0.0000%,5.0000% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.42,0,.92,.44) }
+  11.6667% { transform:rotate(-168deg); animation-timing-function:linear }
+  17.5000% { transform:rotate(-520deg); animation-timing-function:linear }
+  21.6667% { transform:rotate(-832deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  23.6667% { transform:rotate(-1012deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  24.6667% { transform:rotate(-1073deg); animation-timing-function:cubic-bezier(.3,0,.2,1) }
+  25.4167% { transform:rotate(-1083.5deg); animation-timing-function:cubic-bezier(.3,0,.2,1) }
+  26.1667% { transform:rotate(-1080deg) }
+  100.0000% { transform:rotate(-1080deg) }
+}
+@keyframes actRotor {
+  0.0000%,6.3333% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.5,0,.95,.4) }
+  14.1667% { transform:rotate(-92deg); animation-timing-function:linear }
+  20.0000% { transform:rotate(-330deg); animation-timing-function:linear }
+  24.1667% { transform:rotate(-572deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  26.3333% { transform:rotate(-688deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  27.4167% { transform:rotate(-715deg); animation-timing-function:cubic-bezier(.3,0,.2,1) }
+  28.1667% { transform:rotate(-724.5deg); animation-timing-function:cubic-bezier(.3,0,.2,1) }
+  29.0000% { transform:rotate(-720deg) }
+  100.0000% { transform:rotate(-720deg) }
+}
+@keyframes actCoils {
+  0.0000%,8.3333% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.42,0,.92,.44) }
+  16.6667% { transform:rotate(-68deg); animation-timing-function:linear }
+  22.5000% { transform:rotate(-208deg); animation-timing-function:linear }
+  26.6667% { transform:rotate(-320deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  28.6667% { transform:rotate(-353deg); animation-timing-function:cubic-bezier(.3,0,.2,1) }
+  29.4167% { transform:rotate(-363deg); animation-timing-function:cubic-bezier(.3,0,.2,1) }
+  30.1667% { transform:rotate(-360deg) }
+  100.0000% { transform:rotate(-360deg) }
+}
+@keyframes actShell {
+  0.0000%,15.8333% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.42,0,.92,.44) }
+  19.1667% { transform:rotate(-27deg); animation-timing-function:linear }
+  21.6667% { transform:rotate(-42.5deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  22.4167% { transform:rotate(-46.6deg); animation-timing-function:cubic-bezier(.3,0,.2,1) }
+  23.1667% { transform:rotate(-45deg) }
+  100.0000% { transform:rotate(-45deg) }
+}
+@keyframes actBlurB {
+  0.0000%,7.5000% { filter:blur(0px) }
+  17.5000% { filter:blur(1.0625px) }
+  24.1667% { filter:blur(1.25px) }
+  30.3333% { filter:blur(0.4375px) }
+  32.6667%,100.0000% { filter:blur(0px) }
+}
+@keyframes actBlurI {
+  0.0000%,5.0000% { filter:blur(0px) }
+  14.1667% { filter:blur(0.8925px) }
+  20.0000% { filter:blur(1.05px) }
+  24.0000% { filter:blur(0.3675px) }
+  26.3333%,100.0000% { filter:blur(0px) }
+}
+@keyframes actBlurR {
+  0.0000%,6.3333% { filter:blur(0px) }
+  15.8333% { filter:blur(0.7225px) }
+  21.6667% { filter:blur(0.85px) }
+  26.6667% { filter:blur(0.2975px) }
+  29.1667%,100.0000% { filter:blur(0px) }
+}
+@keyframes actBlurC {
+  0.0000%,8.3333% { filter:blur(0px) }
+  17.5000% { filter:blur(0.4675px) }
+  23.3333% { filter:blur(0.55px) }
+  27.6667% { filter:blur(0.1925px) }
+  30.3333%,100.0000% { filter:blur(0px) }
+}
+@keyframes actCoil0 {
+  0.0000%,11.6667% { filter:brightness(1); transform:scale(1) }
+  12.8333% { filter:brightness(2.35); transform:scale(1.07) }
+  16.0000%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil1 {
+  0.0000%,12.1500% { filter:brightness(1); transform:scale(1) }
+  13.3167% { filter:brightness(2.35); transform:scale(1.07) }
+  16.4833%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil2 {
+  0.0000%,12.6333% { filter:brightness(1); transform:scale(1) }
+  13.8000% { filter:brightness(2.35); transform:scale(1.07) }
+  16.9667%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil3 {
+  0.0000%,13.1167% { filter:brightness(1); transform:scale(1) }
+  14.2833% { filter:brightness(2.35); transform:scale(1.07) }
+  17.4500%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil4 {
+  0.0000%,13.6000% { filter:brightness(1); transform:scale(1) }
+  14.7667% { filter:brightness(2.35); transform:scale(1.07) }
+  17.9333%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil5 {
+  0.0000%,14.0833% { filter:brightness(1); transform:scale(1) }
+  15.2500% { filter:brightness(2.35); transform:scale(1.07) }
+  18.4167%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil6 {
+  0.0000%,14.5667% { filter:brightness(1); transform:scale(1) }
+  15.7333% { filter:brightness(2.35); transform:scale(1.07) }
+  18.9000%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil7 {
+  0.0000%,15.0500% { filter:brightness(1); transform:scale(1) }
+  16.2167% { filter:brightness(2.35); transform:scale(1.07) }
+  19.3833%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil8 {
+  0.0000%,15.5333% { filter:brightness(1); transform:scale(1) }
+  16.7000% { filter:brightness(2.35); transform:scale(1.07) }
+  19.8667%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil9 {
+  0.0000%,16.0167% { filter:brightness(1); transform:scale(1) }
+  17.1833% { filter:brightness(2.35); transform:scale(1.07) }
+  20.3500%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil10 {
+  0.0000%,16.5000% { filter:brightness(1); transform:scale(1) }
+  17.6667% { filter:brightness(2.35); transform:scale(1.07) }
+  20.8333%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil11 {
+  0.0000%,16.9833% { filter:brightness(1); transform:scale(1) }
+  18.1500% { filter:brightness(2.35); transform:scale(1.07) }
+  21.3167%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil12 {
+  0.0000%,17.4667% { filter:brightness(1); transform:scale(1) }
+  18.6333% { filter:brightness(2.35); transform:scale(1.07) }
+  21.8000%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil13 {
+  0.0000%,17.9500% { filter:brightness(1); transform:scale(1) }
+  19.1167% { filter:brightness(2.35); transform:scale(1.07) }
+  22.2833%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil14 {
+  0.0000%,18.4333% { filter:brightness(1); transform:scale(1) }
+  19.6000% { filter:brightness(2.35); transform:scale(1.07) }
+  22.7667%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil15 {
+  0.0000%,18.9167% { filter:brightness(1); transform:scale(1) }
+  20.0833% { filter:brightness(2.35); transform:scale(1.07) }
+  23.2500%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil16 {
+  0.0000%,19.4000% { filter:brightness(1); transform:scale(1) }
+  20.5667% { filter:brightness(2.35); transform:scale(1.07) }
+  23.7333%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil17 {
+  0.0000%,19.8833% { filter:brightness(1); transform:scale(1) }
+  21.0500% { filter:brightness(2.35); transform:scale(1.07) }
+  24.2167%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil18 {
+  0.0000%,20.3667% { filter:brightness(1); transform:scale(1) }
+  21.5333% { filter:brightness(2.35); transform:scale(1.07) }
+  24.7000%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil19 {
+  0.0000%,20.8500% { filter:brightness(1); transform:scale(1) }
+  22.0167% { filter:brightness(2.35); transform:scale(1.07) }
+  25.1833%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil20 {
+  0.0000%,21.3333% { filter:brightness(1); transform:scale(1) }
+  22.5000% { filter:brightness(2.35); transform:scale(1.07) }
+  25.6667%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil21 {
+  0.0000%,21.8167% { filter:brightness(1); transform:scale(1) }
+  22.9833% { filter:brightness(2.35); transform:scale(1.07) }
+  26.1500%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil22 {
+  0.0000%,22.3000% { filter:brightness(1); transform:scale(1) }
+  23.4667% { filter:brightness(2.35); transform:scale(1.07) }
+  26.6333%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actCoil23 {
+  0.0000%,22.7833% { filter:brightness(1); transform:scale(1) }
+  23.9500% { filter:brightness(2.35); transform:scale(1.07) }
+  27.1167%,100.0000% { filter:brightness(1); transform:scale(1) }
+}
+@keyframes actScrew0 {
+  0.0000%,29.6667% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.3,1) }
+  31.0833% { transform:rotate(-23deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  32.2500% { transform:rotate(3.5deg) }
+  33.2500%,100.0000% { transform:rotate(0deg) }
+}
+@keyframes actScrew1 {
+  0.0000%,30.2333% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.3,1) }
+  31.6500% { transform:rotate(-23deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  32.8167% { transform:rotate(3.5deg) }
+  33.8167%,100.0000% { transform:rotate(0deg) }
+}
+@keyframes actScrew2 {
+  0.0000%,30.8000% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.3,1) }
+  32.2167% { transform:rotate(-23deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  33.3833% { transform:rotate(3.5deg) }
+  34.3833%,100.0000% { transform:rotate(0deg) }
+}
+@keyframes actScrew3 {
+  0.0000%,31.3667% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.3,1) }
+  32.7833% { transform:rotate(-23deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  33.9500% { transform:rotate(3.5deg) }
+  34.9500%,100.0000% { transform:rotate(0deg) }
+}
+@keyframes actScrew4 {
+  0.0000%,31.9333% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.3,1) }
+  33.3500% { transform:rotate(-23deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  34.5167% { transform:rotate(3.5deg) }
+  35.5167%,100.0000% { transform:rotate(0deg) }
+}
+@keyframes actScrew5 {
+  0.0000%,32.5000% { transform:rotate(0deg); animation-timing-function:cubic-bezier(.4,0,.3,1) }
+  33.9167% { transform:rotate(-23deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  35.0833% { transform:rotate(3.5deg) }
+  36.0833%,100.0000% { transform:rotate(0deg) }
+}
+@keyframes actChamber {
+  0.0000%,5.6667% { opacity:0 }
+  8.6667% { opacity:.18 }
+  24.1667% { opacity:.22 }
+  30.0000% { opacity:.62 }
+  34.6667%,100.0000% { opacity:1 }
+}
+@keyframes actTraceOn {
+  0.0000%,24.3333% { opacity:0 }
+  26.0000% { opacity:1 }
+  33.0000% { opacity:1 }
+  36.3333%,100.0000% { opacity:0 }
+}
+@keyframes actTraceRun {
+  0.0000% { stroke-dashoffset:0 }
+  36.3333%,100.0000% { stroke-dashoffset:-602.8 }
+}
+@keyframes actCore {
+  0.0000%,7.0000% { opacity:0; transform:scale(.35) }
+  10.3333% { opacity:.14; transform:scale(.5) }
+  26.6667% { opacity:.34; transform:scale(.62); animation-timing-function:cubic-bezier(.42,0,.92,.44) }
+  32.5000% { opacity:.85; transform:scale(.92); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  34.8333% { opacity:1; transform:scale(1.85); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  37.6667% { opacity:1; transform:scale(1) }
+  55.0000% { opacity:1; transform:scale(1.055) }
+  72.5000% { opacity:1; transform:scale(1) }
+  90.0000% { opacity:1; transform:scale(1.045) }
+  100.0000% { opacity:1; transform:scale(1) }
+}
+@keyframes actSheen {
+  0.0000%,6.6667% { opacity:0; transform:rotate(-40deg) }
+  31.6667% { opacity:.28; transform:rotate(-40deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  36.0000% { opacity:1; transform:rotate(-13deg); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  40.0000%,100.0000% { opacity:1; transform:rotate(0deg) }
+}
+@keyframes actGlint {
+  0.0000%,30.0000% { opacity:0; transform:rotate(-140deg) }
+  32.1667% { opacity:.42; transform:rotate(-40deg) }
+  35.3333%,100.0000% { opacity:0; transform:rotate(60deg) }
+}
+@keyframes actWord {
+  0.0000%,34.1667% { opacity:0; letter-spacing:.22em; transform:translateY(8px); animation-timing-function:cubic-bezier(.17,.62,.3,1) }
+  41.0000%,100.0000% { opacity:1; letter-spacing:.40em; transform:translateY(0) }
+}
+@keyframes actTag {
+  0.0000%,37.0000% { opacity:0 }
+  41.6667%,100.0000% { opacity:1 }
+}
+
+/* --- rules --- */
+.act,.act *{box-sizing:border-box}
+.act p{margin:0}
+.act [data-layer],.act [data-anim]{transform-box:view-box;transform-origin:200px 200px}
+.act [data-coil],.act [data-screw]{transform-box:fill-box;transform-origin:50% 50%}
+.act .wrap{animation:actWrap 6s linear infinite}
+.act [data-layer="rim"]{animation:actRim 6s linear infinite}
+.act [data-layer="bezel"]{animation:actFadeA 6s linear infinite,actBezel 6s linear infinite,actBlurB 6s linear infinite}
+.act [data-layer="index"]{animation:actFadeA 6s linear infinite,actIndex 6s linear infinite,actBlurI 6s linear infinite}
+.act [data-layer="rotor-windows"]{animation:actFadeB 6s linear infinite,actRotor 6s linear infinite,actBlurR 6s linear infinite}
+.act [data-layer="screws"]{animation:actFadeB 6s linear infinite,actRotor 6s linear infinite}
+.act [data-layer="coils"]{animation:actFadeC 6s linear infinite,actCoils 6s linear infinite,actBlurC 6s linear infinite}
+.act [data-layer="containment"]{animation:actFadeC 6s linear infinite,actShell 6s linear infinite}
+.act [data-layer="chamber"]{animation:actChamber 6s linear infinite}
+.act [data-layer="core"]{animation:actCore 6s linear infinite}
+.act [data-layer="sheen"]{animation:actSheen 6s linear infinite}
+.act [data-anim="trace"]{animation:actTraceOn 6s linear infinite}
+.act [data-anim="trace"] path{animation:actTraceRun 6s linear infinite}
+.act [data-anim="glint"]{animation:actGlint 6s linear infinite}
+.act [data-coil="0"]{animation:actCoil0 6s linear infinite}
+.act [data-coil="1"]{animation:actCoil1 6s linear infinite}
+.act [data-coil="2"]{animation:actCoil2 6s linear infinite}
+.act [data-coil="3"]{animation:actCoil3 6s linear infinite}
+.act [data-coil="4"]{animation:actCoil4 6s linear infinite}
+.act [data-coil="5"]{animation:actCoil5 6s linear infinite}
+.act [data-coil="6"]{animation:actCoil6 6s linear infinite}
+.act [data-coil="7"]{animation:actCoil7 6s linear infinite}
+.act [data-coil="8"]{animation:actCoil8 6s linear infinite}
+.act [data-coil="9"]{animation:actCoil9 6s linear infinite}
+.act [data-coil="10"]{animation:actCoil10 6s linear infinite}
+.act [data-coil="11"]{animation:actCoil11 6s linear infinite}
+.act [data-coil="12"]{animation:actCoil12 6s linear infinite}
+.act [data-coil="13"]{animation:actCoil13 6s linear infinite}
+.act [data-coil="14"]{animation:actCoil14 6s linear infinite}
+.act [data-coil="15"]{animation:actCoil15 6s linear infinite}
+.act [data-coil="16"]{animation:actCoil16 6s linear infinite}
+.act [data-coil="17"]{animation:actCoil17 6s linear infinite}
+.act [data-coil="18"]{animation:actCoil18 6s linear infinite}
+.act [data-coil="19"]{animation:actCoil19 6s linear infinite}
+.act [data-coil="20"]{animation:actCoil20 6s linear infinite}
+.act [data-coil="21"]{animation:actCoil21 6s linear infinite}
+.act [data-coil="22"]{animation:actCoil22 6s linear infinite}
+.act [data-coil="23"]{animation:actCoil23 6s linear infinite}
+.act [data-screw="0"]{animation:actScrew0 6s linear infinite}
+.act [data-screw="1"]{animation:actScrew1 6s linear infinite}
+.act [data-screw="2"]{animation:actScrew2 6s linear infinite}
+.act [data-screw="3"]{animation:actScrew3 6s linear infinite}
+.act [data-screw="4"]{animation:actScrew4 6s linear infinite}
+.act [data-screw="5"]{animation:actScrew5 6s linear infinite}
+.act .wm{animation:actWord 6s linear infinite}
+.act .tag{animation:actTag 6s linear infinite}
+
+/* 7. REDUCED MOTION
+   ================================================================== */
+
+/* Every animation is suppressed and the mark holds its resting state. .forced is
+   set by the preview Replay button - an explicit user action overriding the
+   preference. Do NOT ship .forced as an automatic class. */
+
+@media (prefers-reduced-motion: reduce){.act:not(.forced) *{animation:none !important}}
+
+
+/* 9. ONE-SHOT PLAYBACK (declaration change only, per INTEGRATION.md section 5)
+   ================================================================== */
+/* The approved cycle is 6s infinite (2.5s activation, hold, fade-to-black for the preview loop).
+   The app plays it once and hands off before the 90% fade (5.4s), see components/Boot.tsx.
+   "[data-anim] path" is included because .act [data-anim="trace"] path carries its own animation. */
+.act .wrap,
+.act [data-layer],
+.act [data-anim],
+.act [data-anim] path,
+.act [data-coil],
+.act [data-screw],
+.act .wm,
+.act .tag { animation-iteration-count: 1; animation-fill-mode: both; }

@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "contentVersion": "sample-1",
+  "categories": [
+    {
+      "id": "sample",
+      "title": "Sample category (synthetic)",
+      "order": 1
+    }
+  ],
+  "skills": [
+    {
+      "id": "sample-skill",
+      "categoryId": "sample",
+      "title": "Sample skill A",
+      "priority": "P0",
+      "targetProficiency": "fundamental",
+      "prerequisiteSkillIds": [],
+      "order": 1,
+      "outline": [
+        "Synthetic outline line one",
+        "Synthetic outline line two"
+      ]
+    },
+    {
+      "id": "sample-skill-b",
+      "categoryId": "sample",
+      "title": "Sample skill B",
+      "priority": "P1",
+      "targetProficiency": "fundamental",
+      "prerequisiteSkillIds": [],
+      "order": 2,
+      "outline": [
+        "Synthetic outline line one",
+        "Synthetic outline line two"
+      ]
+    },
+    {
+      "id": "sample-skill-c",
+      "categoryId": "sample",
+      "title": "Sample skill C",
+      "priority": "P2",
+      "targetProficiency": "fundamental",
+      "prerequisiteSkillIds": [],
+      "order": 3,
+      "outline": [
+        "Synthetic outline line one",
+        "Synthetic outline line two"
+      ]
+    }
+  ],
+  "modules": [],
+  "topics": [
+    {
+      "id": "sample-skill.fixture-intro",
+      "skillId": "sample-skill",
+      "title": "Sample fixture lesson",
+      "importance": "optional",
+      "prerequisiteTopicIds": [],
+      "order": 1,
+      "estimatedLearningMinutes": 20,
+      "estimatedPracticeMinutes": 10,
+      "lessonPath": "lessons/sample/sample-skill.fixture-intro.md",
+      "exerciseIds": [
+        "sample-skill.fixture-intro.c1",
+        "sample-skill.fixture-intro.d1",
+        "sample-skill.fixture-intro.x1"
+      ],
+      "readiness": "published",
+      "fixture": true
+    },
+    {
+      "id": "sample-skill.draft-one",
+      "skillId": "sample-skill",
+      "title": "Sample draft topic one",
+      "importance": "essential",
+      "prerequisiteTopicIds": [],
+      "order": 2,
+      "estimatedLearningMinutes": 20,
+      "estimatedPracticeMinutes": 10,
+      "lessonPath": "lessons/sample/sample-skill.draft-one.md",
+      "exerciseIds": [],
+      "readiness": "draft"
+    },
+    {
+      "id": "sample-skill.draft-two",
+      "skillId": "sample-skill",
+      "title": "Sample draft topic two",
+      "importance": "essential",
+      "prerequisiteTopicIds": [],
+      "order": 3,
+      "estimatedLearningMinutes": 20,
+      "estimatedPracticeMinutes": 10,
+      "lessonPath": "lessons/sample/sample-skill.draft-two.md",
+      "exerciseIds": [],
+      "readiness": "draft"
+    },
+    {
+      "id": "sample-skill-b.draft-one",
+      "skillId": "sample-skill-b",
+      "title": "Sample B draft topic",
+      "importance": "essential",
+      "prerequisiteTopicIds": [],
+      "order": 1,
+      "estimatedLearningMinutes": 20,
+      "estimatedPracticeMinutes": 10,
+      "lessonPath": "lessons/sample/sample-skill-b.draft-one.md",
+      "exerciseIds": [],
+      "readiness": "draft"
+    },
+    {
+      "id": "sample-skill-c.draft-one",
+      "skillId": "sample-skill-c",
+      "title": "Sample C draft topic",
+      "importance": "essential",
+      "prerequisiteTopicIds": [],
+      "order": 1,
+      "estimatedLearningMinutes": 20,
+      "estimatedPracticeMinutes": 10,
+      "lessonPath": "lessons/sample/sample-skill-c.draft-one.md",
+      "exerciseIds": [],
+      "readiness": "draft"
+    }
+  ],
+  "exercises": [
+    {
+      "id": "sample-skill.fixture-intro.c1",
+      "skillId": "sample-skill",
+      "topicIds": [
+        "sample-skill.fixture-intro"
+      ],
+      "type": "coding",
+      "difficulty": "easy",
+      "title": "Sample coding exercise",
+      "prompt": "Write a function `double(n)` that returns `n * 2`. Export it from `answer.js`.",
+      "publicTestCases": [
+        {
+          "name": "doubles 4",
+          "input": "double(4)",
+          "expected": "8"
+        }
+      ],
+      "deliverables": [
+        "answer.js"
+      ],
+      "estimatedMinutes": 10,
+      "mandatory": true,
+      "readiness": "published",
+      "fixture": true
+    },
+    {
+      "id": "sample-skill.fixture-intro.d1",
+      "skillId": "sample-skill",
+      "topicIds": [
+        "sample-skill.fixture-intro"
+      ],
+      "type": "debugging",
+      "difficulty": "easy",
+      "title": "Sample debugging exercise",
+      "prompt": "The snippet below should print 6 but throws an error. Find the cause and fix it in your own editor.",
+      "publicTestCases": [
+        {
+          "name": "prints the new count",
+          "input": "node answer.js",
+          "expected": "6"
+        }
+      ],
+      "deliverables": [
+        "answer.js"
+      ],
+      "estimatedMinutes": 10,
+      "mandatory": true,
+      "readiness": "published",
+      "fixture": true,
+      "starterCode": "const lessonsRead = 5;\nlessonsRead = lessonsRead + 1;\nconsole.log(lessonsRead);"
+    },
+    {
+      "id": "sample-skill.fixture-intro.x1",
+      "skillId": "sample-skill",
+      "topicIds": [
+        "sample-skill.fixture-intro"
+      ],
+      "type": "prediction",
+      "difficulty": "easy",
+      "title": "Sample prediction exercise",
+      "prompt": "Predict what the following prints, then explain why: `console.log(typeof null);`",
+      "publicTestCases": [],
+      "deliverables": [
+        "answer.js"
+      ],
+      "estimatedMinutes": 10,
+      "mandatory": true,
+      "readiness": "published",
+      "fixture": true
+    }
+  ],
+  "exerciseKeys": [
+    {
+      "exerciseId": "sample-skill.fixture-intro.c1",
+      "hints": [
+        "Sample hint one (concept) for c1.",
+        "Sample hint two (approach) for c1.",
+        "Sample hint three (partial skeleton) for c1."
+      ],
+      "solutionPath": "solutions/sample/sample-skill.fixture-intro.c1.md"
+    },
+    {
+      "exerciseId": "sample-skill.fixture-intro.d1",
+      "hints": [
+        "Sample hint one (concept) for d1.",
+        "Sample hint two (approach) for d1.",
+        "Sample hint three (partial skeleton) for d1."
+      ],
+      "solutionPath": "solutions/sample/sample-skill.fixture-intro.d1.md"
+    },
+    {
+      "exerciseId": "sample-skill.fixture-intro.x1",
+      "hints": [
+        "Sample hint one (concept) for x1.",
+        "Sample hint two (approach) for x1.",
+        "Sample hint three (partial skeleton) for x1."
+      ],
+      "solutionPath": "solutions/sample/sample-skill.fixture-intro.x1.md"
+    }
+  ]
+}

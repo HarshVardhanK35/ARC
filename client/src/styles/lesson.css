@@ -1,0 +1,61 @@
+/* Lesson typography and code styling. Loaded only with the lazy Markdown view. ARC tokens only; no inline styles. */
+.arc-prose {
+  max-width: 72ch;
+  color: var(--arc-text);
+  font-size: 1rem;
+  line-height: 1.7;
+  overflow-wrap: anywhere;
+}
+.arc-prose > :first-child { margin-top: 0; }
+.arc-prose h1, .arc-prose h2, .arc-prose h3, .arc-prose h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1.25;
+  margin: 2rem 0 0.75rem;
+}
+.arc-prose h1 { font-size: 1.75rem; }
+.arc-prose h2 { font-size: 1.4rem; }
+.arc-prose h3 { font-size: 1.15rem; }
+.arc-prose h4 { font-size: 1rem; }
+.arc-prose p { margin: 0 0 1rem; }
+.arc-prose ul, .arc-prose ol { margin: 0 0 1rem; padding-left: 1.5rem; }
+.arc-prose ul { list-style: disc; }
+.arc-prose ol { list-style: decimal; }
+.arc-prose li { margin: 0.25rem 0; }
+.arc-prose a { color: var(--arc-text); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--arc-border-strong); }
+.arc-prose a:hover { text-decoration-color: var(--arc-gold); }
+.arc-prose a:focus-visible, .arc-prose [tabindex]:focus-visible, .arc-code-copy:focus-visible { outline: 2px solid var(--arc-focus-ring); outline-offset: 2px; }
+.arc-prose blockquote { margin: 0 0 1rem; padding-left: 1rem; border-left: 3px solid var(--arc-border-strong); color: var(--arc-text-muted); }
+.arc-prose hr { border: 0; border-top: 1px solid var(--arc-border); margin: 2rem 0; }
+.arc-prose :not(pre) > code {
+  background: var(--arc-raised);
+  border: 1px solid var(--arc-border);
+  border-radius: 6px;
+  padding: 0.1em 0.35em;
+  font-size: 0.9em;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+.arc-image-omitted { color: var(--arc-text-muted); font-style: italic; }
+
+/* Tables scroll inside their own region, never the page. */
+.arc-table { overflow-x: auto; margin: 0 0 1rem; border: 1px solid var(--arc-border); border-radius: 8px; }
+.arc-table table { border-collapse: collapse; width: 100%; min-width: max-content; font-size: 0.95rem; }
+.arc-table th, .arc-table td { border-bottom: 1px solid var(--arc-border); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; overflow-wrap: normal; }
+.arc-table th { background: var(--arc-raised); font-weight: 600; }
+.arc-table tr:last-child td { border-bottom: 0; }
+
+/* Code blocks: label + copy bar, long lines scroll horizontally inside the block. */
+.arc-code { margin: 0 0 1.25rem; border: 1px solid var(--arc-border); border-radius: 10px; background: var(--arc-bar); overflow: hidden; }
+.arc-code-bar { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 0.35rem 0.5rem 0.35rem 0.85rem; background: var(--arc-raised); border-bottom: 1px solid var(--arc-border); }
+.arc-code-lang { font-size: 0.75rem; letter-spacing: 0.04em; color: var(--arc-text-muted); }
+.arc-code-copy { min-height: 32px; min-width: 64px; padding: 0 0.75rem; border: 1px solid var(--arc-border-strong); border-radius: 8px; background: transparent; color: var(--arc-text); font-size: 0.8rem; cursor: pointer; }
+.arc-code-copy:hover { background: var(--arc-hover-strong); }
+.arc-code pre { margin: 0; padding: 0.9rem 1rem; overflow-x: auto; overflow-wrap: normal; white-space: pre; font-size: 0.9rem; line-height: 1.6; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; tab-size: 2; }
+.arc-code pre code { background: none; border: 0; padding: 0; font: inherit; overflow-wrap: normal; }
+
+/* Syntax tokens (highlight.js class names) mapped onto ARC palette tokens. */
+.hljs-keyword, .hljs-selector-tag, .hljs-literal, .hljs-built_in, .hljs-type { color: var(--arc-cyan); }
+.hljs-string, .hljs-regexp, .hljs-attr, .hljs-symbol { color: var(--arc-gold); }
+.hljs-number, .hljs-title, .hljs-title.function_, .hljs-name, .hljs-attribute { color: var(--arc-text); font-weight: 600; }
+.hljs-comment, .hljs-quote, .hljs-meta { color: var(--arc-text-muted); font-style: italic; }

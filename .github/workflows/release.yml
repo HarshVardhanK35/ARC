@@ -1,0 +1,75 @@
+name: Release
+
+# Production release. Triggered ONLY by a version tag (v1.2.3). The tagged commit must belong to master, passes the full validation again, and
+# is then deployed to Render by its exact commit SHA (not "the latest master"). Render auto-deploy must stay OFF (render.yaml: autoDeployTrigger: off).
+# Deployment credentials exist only in the "production" environment and are used only by the deploy job; pull-request workflows never see them.
+on:
+  push:
+    tags:
+      - "v[0-9]+.[0-9]+.[0-9]+"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: production-deploy
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      sha: ${{ steps.gate.outputs.sha }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Verify the tag and the master history
+        id: gate
+        run: |
+          git fetch --no-tags origin master:refs/remotes/origin/master
+          node .github/scripts/verify-release.mjs "${GITHUB_REF_NAME}" "${GITHUB_SHA}"
+          echo "sha=${GITHUB_SHA}" >> "$GITHUB_OUTPUT"
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+          cache: npm
+          cache-dependency-path: |
+            server/package-lock.json
+            client/package-lock.json
+      - name: Cache the MongoDB test binary
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/mongodb-binaries
+          key: mongodb-binaries-${{ runner.os }}-${{ hashFiles('server/package-lock.json') }}
+      - name: Install dependencies (lockfiles)
+        run: |
+          npm ci --prefix server
+          npm ci --prefix client
+      - name: Type checks, sample content, tests and builds
+        run: |
+          npm run typecheck
+          npm run validate:sample
+          npm test --prefix server
+          npm test --prefix client
+          npm run build
+
+  deploy:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.verify.outputs.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .node-version
+      - name: Deploy the exact tagged commit to Render
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: ${{ secrets.RENDER_SERVICE_ID }}
+          COMMIT_SHA: ${{ needs.verify.outputs.sha }}
+        run: node .github/scripts/deploy-render.mjs

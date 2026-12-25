@@ -1,0 +1,68 @@
+/* ARC design tokens (Concept B2, Mark III palette). Single source for colour, type, radius and breakpoints.
+   Values come from the approved design handoff; this file is the only place they live in the app.
+   Breakpoints are read at runtime by src/lib/breakpoints.ts so CSS and JS cannot drift. */
+:root {
+  --arc-ground: #0a0b0d;
+  --arc-bar: #121417;
+  --arc-surface: #181b1f;
+  --arc-raised: #21252a;
+  --arc-border: #2d3237;
+  --arc-border-strong: #3e444b;
+
+  --arc-text: #e9eaec;
+  --arc-text-nav: #bbbfc5;
+  --arc-text-muted: #a4a9b0;
+
+  --arc-crimson: #c4303a; /* brand mark only */
+  --arc-gold: #d8ae4a; /* active navigation; primary actions */
+  --arc-gold-tint: rgb(216 174 74 / 0.15);
+  --arc-cyan: #52b8cb; /* focus mode; learning progress later */
+  --arc-cyan-line: #2f6f7b;
+  --arc-danger: #ef4444; /* errors and overdue only (not in the B2 palette; semantic addition) */
+
+  --arc-hover: #1b1e22;
+  --arc-hover-strong: #262a30;
+  --arc-pressed: #292d33;
+  --arc-focus-ring: #e9eaec;
+  --arc-scrim: rgb(5 4 3 / 0.66);
+}
+
+/* Utilities (bg-arc-bar, text-arc-gold, ...) resolve to the variables above. */
+@theme inline {
+  --color-arc-ground: var(--arc-ground);
+  --color-arc-bar: var(--arc-bar);
+  --color-arc-surface: var(--arc-surface);
+  --color-arc-raised: var(--arc-raised);
+  --color-arc-border: var(--arc-border);
+  --color-arc-border-strong: var(--arc-border-strong);
+  --color-arc-text: var(--arc-text);
+  --color-arc-text-nav: var(--arc-text-nav);
+  --color-arc-text-muted: var(--arc-text-muted);
+  --color-arc-crimson: var(--arc-crimson);
+  --color-arc-gold: var(--arc-gold);
+  --color-arc-gold-tint: var(--arc-gold-tint);
+  --color-arc-cyan: var(--arc-cyan);
+  --color-arc-cyan-line: var(--arc-cyan-line);
+  --color-arc-danger: var(--arc-danger);
+  --color-arc-hover: var(--arc-hover);
+  --color-arc-hover-strong: var(--arc-hover-strong);
+  --color-arc-pressed: var(--arc-pressed);
+  --color-arc-scrim: var(--arc-scrim);
+  --radius-arc-button: 10px;
+  --radius-arc-control: 8px;
+  --radius-arc-card: 12px;
+  --radius-arc-panel: 16px;
+}
+
+/* Fonts are self-hosted (@fontsource, imported in main.tsx). */
+@theme {
+  --font-display: "Space Grotesk", "Inter Variable", Inter, system-ui, sans-serif;
+  --font-sans: "Inter Variable", Inter, system-ui, sans-serif;
+  --tracking-wordmark: 0.16em;
+}
+
+/* Breakpoints. Literal values are required in media queries; `static` keeps them in the output so JS can read them. */
+@theme static {
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1440px;
+}
