@@ -5,7 +5,7 @@ import { loadRelease, writeLock, LOCK_FILE, MAX_LESSON_BYTES } from "../src/cont
 import { createCatalogStore } from "../src/content/store";
 import { validateCatalog, realTopics } from "../src/content/validate";
 import { curriculumDto } from "../src/content/project";
-import { loadConfig } from "../src/config/env";
+import { SAMPLE_CONTENT_DIR } from "../src/config/env";
 import { baseCatalog, cleanupContentDirs, makeContentDir } from "./contentFixture";
 
 afterAll(() => { cleanupContentDirs(); });
@@ -13,8 +13,8 @@ afterAll(() => { cleanupContentDirs(); });
 type Any = Record<string, any>;
 const noLock = { requireLock: false };
 
-describe("approved registry (content/catalog.json)", () => {
-  const dir = loadConfig({ NODE_ENV: "test", MONGODB_URI: "x", JWT_ACCESS_SECRET: "a", JWT_REFRESH_SECRET: "b", APP_ORIGIN: "x" }).contentDir;
+describe("sample registry (sample-content/catalog.json; the private registry is checked locally in tests/private)", () => {
+  const dir = SAMPLE_CONTENT_DIR;
   const r = loadRelease(dir);
   const skills = r.snapshot?.catalog.skills ?? [];
 
@@ -24,38 +24,26 @@ describe("approved registry (content/catalog.json)", () => {
     expect(r.snapshot?.locked).toBe(true);
   });
 
-  it("has exactly 49 skills with the approved counts", () => {
-    expect(skills).toHaveLength(49);
-    const count = (key: "priority" | "targetProficiency", v: string) => skills.filter((s) => s[key] === v).length;
-    expect([count("priority", "P0"), count("priority", "P1"), count("priority", "P2")]).toEqual([18, 17, 14]);
-    expect([count("targetProficiency", "advanced"), count("targetProficiency", "intermediate"), count("targetProficiency", "fundamental")]).toEqual([12, 25, 12]);
+  it("has the synthetic skills with one skill per priority and unique ids", () => {
+    expect(skills).toHaveLength(3);
+    expect(["P0", "P1", "P2"].map((p) => skills.filter((s) => s.priority === p).length)).toEqual([1, 1, 1]);
+    expect(new Set(skills.map((s) => s.id)).size).toBe(skills.length);
   });
 
-  it("has unique stable ids, valid prerequisites, a total learning sequence and used categories", () => {
-    expect(new Set(skills.map((s) => s.id)).size).toBe(49);
-    expect(skills.map((s) => s.order).sort((a, b) => a - b)).toEqual(Array.from({ length: 49 }, (_, i) => i + 1));
+  it("has a total learning sequence, valid prerequisites and used categories", () => {
+    expect(skills.map((s) => s.order).sort((a, b) => a - b)).toEqual(Array.from({ length: skills.length }, (_, i) => i + 1));
     const ids = new Set(skills.map((s) => s.id));
     for (const s of skills) for (const p of s.prerequisiteSkillIds) expect(ids.has(p)).toBe(true);
     const cats = r.snapshot!.catalog.categories;
-    expect(cats).toHaveLength(10);
+    expect(cats.length).toBeGreaterThan(0);
     for (const c of cats) expect(skills.some((s) => s.categoryId === c.id)).toBe(true);
   });
 
-  it("invents no estimates (only JavaScript has them, from the approved Job Readiness syllabus) and keeps outlines as display text", () => {
+  it("invents no estimates for skills that have none and keeps outlines as display text", () => {
     for (const s of skills) {
-      if (s.id !== "javascript") expect(s.estimatedLearningMinutes).toBeUndefined();
+      expect(s.estimatedLearningMinutes).toBeUndefined();
       expect(s.outline.length).toBeGreaterThan(0);
     }
-    expect(skills.find((s) => s.id === "javascript")?.priority).toBe("P0");
-    expect(skills.find((s) => s.id === "react")?.prerequisiteSkillIds).toEqual(["javascript", "html5", "css3"]);
-  });
-
-  it("is local-only comparable with docs/CURRICULUM.md when the private document exists", () => {
-    const doc = path.resolve(dir, "..", "docs", "CURRICULUM.md");
-    if (!fs.existsSync(doc)) return; // private docs are absent in clean checkouts; not a pass for the comparison
-    const text = fs.readFileSync(doc, "utf8");
-    const titles = [...text.matchAll(/^### \d+\. (.+)$/gm)].map((m) => m[1].trim());
-    expect(titles.sort()).toEqual(skills.map((s) => s.title).sort());
   });
 });
 
